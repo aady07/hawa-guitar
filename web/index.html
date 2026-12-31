@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hawa Guitar: play the air</title>
+  <meta name="description" content="Pinch the air to make a string, flick it to play. Learn songs with just your webcam.">
+  <meta name="theme-color" content="#0c0a14">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="view" aria-label="Your camera with the strings drawn on top"></canvas>
+  <video id="cam" playsinline muted hidden></video>
+
+  <main id="intro">
+    <img src="icon.svg" alt="" width="72" height="72">
+    <h1>Hawa Guitar</h1>
+    <p class="lead" id="lead">Pinch the air to make a string. Flick it to play.</p>
+    <button id="startCam" class="primary">Play with my hands</button>
+    <button id="startTouch">No camera, use mouse or touch</button>
+    <p id="status" role="status">Your camera video never leaves this device.</p>
+  </main>
+
+  <section id="lesson" class="card" hidden>
+    <div class="row">
+      <strong id="songName"></strong>
+      <span class="grow"></span>
+      <button id="listen">Listen</button>
+      <label class="check"><input type="checkbox" id="easy" checked> Easy</label>
+      <button id="exit" aria-label="Close song">✕</button>
+    </div>
+    <div id="notes" aria-live="off"></div>
+    <progress id="bar" value="0" max="1"></progress>
+  </section>
+  <p id="coach" class="card" role="status" hidden></p>
+
+  <nav id="dock" class="card" hidden>
+    <button id="songs" class="primary">Songs</button>
+    <select id="sound" aria-label="Sound"></select>
+    <select id="scale" aria-label="Scale" class="free">
+      <option value="pentatonic">Pentatonic</option>
+      <option value="bhupali">Raag Bhupali</option>
+      <option value="bhairav">Raag Bhairav</option>
+      <option value="major">Major</option>
+      <option value="chromatic">All notes</option>
+    </select>
+    <button id="add" class="free" aria-pressed="false">+ String</button>
+    <button id="undo" class="free">Undo</button>
+    <button id="clear" class="free">Clear</button>
+    <button id="stage" aria-pressed="false">Hide me</button>
+    <button id="rec" aria-pressed="false">● Record reel</button>
+    <button id="share" class="free">Send my tune</button>
+    <button id="help" aria-label="How to play">?</button>
+  </nav>
+
+  <dialog id="songBox"><form method="dialog"><h2>Pick a song</h2><div id="songList"></div><button>Close</button></form></dialog>
+  <dialog id="shareBox">
+    <h2>Send your tune</h2>
+    <p>Your friend opens the link and learns it note by note.</p>
+    <label>Name <input id="tuneName" maxlength="40" value="My tune"></label>
+    <div class="row"><button id="copy" class="primary">Copy link</button><button id="closeShare">Close</button></div>
+  </dialog>
+  <dialog id="helpBox"><form method="dialog">
+    <h2>How to play</h2>
+    <ol>
+      <li><b>Make:</b> pinch thumb and index finger on both hands.</li>
+      <li><b>Tune:</b> pull apart for a lower note, bring together for a higher one.</li>
+      <li><b>Leave it:</b> open your fingers. The string stays in the air.</li>
+      <li><b>Play:</b> flick your index or middle finger across it. Faster is louder.</li>
+      <li><b>Change it:</b> pinch one end, hold still a moment, then move it.</li>
+    </ol>
+    <p>With a mouse or touch, sweep across strings. Tap <b>+ String</b>, then drag to draw one.</p>
+    <p>Works best in good light, sitting back so both hands fit. Bluetooth headphones add delay.</p>
+    <button>Got it</button>
+  </form></dialog>
+  <noscript>Hawa Guitar needs JavaScript.</noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

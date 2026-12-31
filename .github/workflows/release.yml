@@ -1,0 +1,25 @@
+name: Test and release
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "release-${{ github.ref }}" }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: for f in web/js/*.js; do node --check "$f"; done
+      - run: npm test
+      - run: bash -n deploy/*.sh
+  release:
+    needs: test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      # The server pulls this branch every minute, so GitHub holds no server keys.
+      - run: git push --force origin HEAD:refs/heads/release
