@@ -8,8 +8,8 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 22 }
       - run: for f in web/js/*.js; do node --check "$f"; done
       - run: npm test
@@ -20,6 +20,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions: { contents: write }
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       # The server pulls this branch every minute, so GitHub holds no server keys.
       - run: git push --force origin HEAD:refs/heads/release
